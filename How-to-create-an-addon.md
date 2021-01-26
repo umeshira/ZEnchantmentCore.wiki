@@ -12,7 +12,7 @@ We can break down each of the parameters:
 **EnchantmentSlotEnum -** enum that specifies the enchantment slot type, such as `EnchantmentSlotEnum.WEAPON`.  
 **ItemSlotEnum[] -** enum array that specifies the viable slots for the item type, such as `new ItemSlotEnum[]{ItemSlotEnum.MAINHAND}`.  
 _Note: this is not to be confused with the NMS "EnumItemSlot", however it is derived from the same idea._  
-_Also, the reason for this being an array is if we wanted to specify that it should be on armor pieces:_ `{ItemSlotEnum.HEAD, ItemSlotEnum.CHEST, ItemSlotEnum.LEGS, ItemSlotEnum.FEET}. Specifying one or some armor pieces is possible, a case in vanilla Minecraft is Frost Walker (only boots).`  
+_Also, the reason for this being an array is if we wanted to specify that it should be on armor pieces:_ `{ItemSlotEnum.HEAD, ItemSlotEnum.CHEST, ItemSlotEnum.LEGS, ItemSlotEnum.FEET}`. _Specifying one or some armor pieces is possible, a case in vanilla Minecraft is Frost Walker (only boots)._  
 **name -** specifies the internal name that will be associated with the namespaced key, such as `"test_ench"`. This means the key for the enchantment will become `minecraft:test_ench`.  
 **displayName -** specifies the display name that will show up in item descriptions and other visible areas, such as `"Test"`. If the enchantment were to be applied to an item, the description would read something like `Test I`.  
 **maxLevel -** specifies the maximum level allowed by the enchantment (enchantment levels start at `1`, putting `1` makes it a single-level enchantment such as Mending).  
