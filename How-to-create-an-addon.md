@@ -49,9 +49,14 @@ From here, you can treat it like any normal event and program it however you lik
 ```java
 if (ench.equals(MyAddon.getInstance().TEST_ENCH)) {
 ```
+`getInstance()` represents a static getter for the plugin, to be able to access the enchantments from a non-static context. This can be implemented to your preferences.  
 Also (and this goes without saying), make sure to return/break after every case to avoid errors.
-## Registering the Listener
-This is the final step in the process. To register the listener, it is pretty much exactly like registering any other Bukkit event. We need to go back to the main plugin, and on enable (in the `onEnable()` method), you should create an instance of the listener:
+## Finishing Up the Main Plugin
+This is the final step in the process. First, we want to actually register the enchantments that we have stored on enable (in the `onEnable()` method), and we can do this by calling the following on the holder:  
+```java
+holder.registerPendingEnchants();
+```
+Then, to register the listener, it is pretty much exactly like registering any other Bukkit event. We need to go back to the main plugin, and on enable, you should create an instance of the listener:
 ```java
 MyListener listener = new MyListener(this, newCoreEnchParent[]{TEST_ENCH});
 ```
