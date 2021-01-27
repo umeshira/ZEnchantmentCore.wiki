@@ -7,6 +7,7 @@ You will also find information on how to create your own addon and how to use th
 **/ze list -** Lists all added enchantments from all addons.  
 **/ze check -** Checks all enchantments on main hand item.
 ### Permissions
-_None as of now._
+**zenchantmentcore.help -** Allows player to use /ze help.  
+**zenchantmentcore.util** - Allows player to use /ze utility commands (such as /ze list).
 ## Help
 ### [How to create an addon](https://github.com/zivoric/ZEnchantmentCore/wiki/How-to-create-an-addon)
