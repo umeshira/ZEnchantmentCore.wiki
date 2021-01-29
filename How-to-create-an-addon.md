@@ -62,9 +62,9 @@ MyListener listener = new MyListener(this, newCoreEnchParent[]{TEST_ENCH});
 ```
 The second parameter of the constructor specifies every enchantment that you want to listen for, so just remember to put every enchantment you create into this list for the listener to pick up on them.  
 You can get the PluginManager using `getServer().getPluginManager()`, and then register the event using `pluginManager.registerEvents(listener, this)`.  
-Now, your enchantment addon should be ready, as long as your plugin.yml is set up properly.
+Now, your enchantment addon should be ready, as long as your plugin.yml is set up properly.*
 ## Extra Notes
-It is a good idea to add ZEnchantmentCore as a dependency of your addon, so the addon does not try to load if ZEnchantmentCore is not present:
+*It is a good idea to add ZEnchantmentCore as a dependency of your addon, so the addon does not try to load if ZEnchantmentCore is not present:
 ```yaml
 depend: [ZEnchantmentCore]
 ```
