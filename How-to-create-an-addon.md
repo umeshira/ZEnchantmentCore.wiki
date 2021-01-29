@@ -64,7 +64,7 @@ The second parameter of the constructor specifies every enchantment that you wan
 You can get the PluginManager using `getServer().getPluginManager()`, and then register the event using `pluginManager.registerEvents(listener, this)`.  
 Now, your enchantment addon should be ready, as long as your plugin.yml is set up properly.[*](#extra-notes)
 ## Extra Notes
-*It is a good idea to add ZEnchantmentCore as a dependency of your addon, so the addon does not try to load if ZEnchantmentCore is not present:
+*It is a good idea to add ZEnchantmentCore as a dependency of your addon in your plugin.yml, so the addon does not try to load if ZEnchantmentCore is not present:
 ```yaml
 depend: [ZEnchantmentCore]
 ```
