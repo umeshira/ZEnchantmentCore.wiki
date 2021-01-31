@@ -1,3 +1,4 @@
+#### *This page contains outdated information. The following information does not pertain to the current version.*
 ## Introduction
 Creating an addon for ZEnchantmentCore is fairly simple, as long as you understand what everything does. Here is a rundown of how a plugin can be created that adds on to the core.
 ### Components
