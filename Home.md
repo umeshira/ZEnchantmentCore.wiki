@@ -10,4 +10,6 @@ You will also find information on how to create your own addon and how to use th
 **zenchantmentcore.help -** Allows player to use /ze help.  
 **zenchantmentcore.util** - Allows player to use /ze utility commands (such as /ze list).
 ## Help
+### [How to create an addon (beta 1.3.0 and later)](https://github.com/zivoric/ZEnchantmentCore/wiki/How-to-create-an-addon-(beta-1.3.0-and-later))
+### [List of listener methods](https://github.com/zivoric/ZEnchantmentCore/wiki/List-of-listener-methods)
 ### [How to create an addon (Pre-1.3.0)](https://github.com/zivoric/ZEnchantmentCore/wiki/How-to-create-an-addon-(Pre-1.3.0))
