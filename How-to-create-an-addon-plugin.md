@@ -3,53 +3,100 @@ Creating an addon for ZEnchantmentCore is fairly simple, as long as you understa
 ### Components
 There are two main components of the addon: the base plugin, which would extend the Bukkit JavaPlugin class, and your enchantment classes. Your enchantment classes each represent one custom enchantment, and they extend the ZEnchantmentCore CustomEnch class.
 ## Creating the Enchantments
-After you have created a plugin base file (that extends JavaPlugin - `public class MyAddon extends JavaPlugin`), you should first create an EnchantmentHolder in the class:  
+After you have created a plugin base file (that extends JavaPlugin - `public class MyAddon extends JavaPlugin`), you should first create an EnchantmentHolder in the class, passing your plugin to the constructor:  
 ```java
-private final EnchantmentHolder holder = new EnchantmentHolder();
+private final EnchantmentHolder holder = new EnchantmentHolder(this);
 ```
-The EnchantmentHolder's purpose is to hold the enchantments you want to create until the plugin is enabled. This holder will be used to register our enchantments.  
+The EnchantmentHolder's purpose is to hold the enchantments you want to create until the plugin is ready. This holder will be used to register our enchantments.  
 Now we can actually create the enchantments, which should be done, first, by creating new class for our enchantment, and extending the CustomEnch class: 
 ```java
 public class TestEnch extends CustomEnch
 ```  
-This class's constructor should just call the superconstructor, as nothing else is needed.  
-Next, all of the abstract methods should be implemented, which are:
+This class's constructor should pass the internal name of the enchantment to the superclass constructor, like this:
 ```java
-String getDisplayName(), String getName(), int getMaxLevel(), RarityEnum getRarity(), EnchantmentSlotEnum getEnchantmentSlot()
+public TestEnch(EnchantmentHolder holder) {
+    super(holder, "test_ench");
+}
 ```
-We can break down each of these methods:  
-**EnchantmentHolder -** the holder object you have created.  
-**RarityEnum -** enum that specifies the rarity of the enchantment, such as `RarityEnum.RARE`.  
-**EnchantmentSlotEnum -** enum that specifies the enchantment slot type, such as `EnchantmentSlotEnum.WEAPON`.  
-**name -** specifies the internal name that will be associated with the namespaced key, such as `"test_ench"`. This means the key for the enchantment will become `minecraft:test_ench`.  
-**displayName -** specifies the display name that will show up in item descriptions and other visible areas, such as `"Test"`. If the enchantment were to be applied to an item, the description would read something like `Test I`.  
-**maxLevel -** specifies the maximum level allowed by the enchantment (enchantment levels start at `1`, putting `1` makes it a single-level enchantment such as Mending).  
-Additionally, if we wanted to specify exactly what types of item slots we wanted to allow, we could override the method:
+In the game, for this enchantment, the enchantment's internal key will be the key `test_ench` registered in the plugin's namespace.  
+
+Next, all of the abstract methods should be implemented.  
+## Methods to Implement
+#### `getDisplayName` will determine the name that shows up in the description of items.
 ```java
-ItemSlotEnum[] getItemSlot()
+@Override
+public String getDisplayName() {
+    return "Test";
+}
 ```
-ItemSlotEnum[] is an array that specifies the viable slots for the item type, such as `new ItemSlotEnum[]{ItemSlotEnum.MAINHAND}`.  The reason for this being an array is if we wanted to specify that it should be on armor pieces: `{ItemSlotEnum.HEAD, ItemSlotEnum.CHEST, ItemSlotEnum.LEGS, ItemSlotEnum.FEET}`. Specifying one or some armor pieces is possible, a case in vanilla Minecraft is Frost Walker (only boots). We would just return an array for the appropriate item slots for this method to override it.
-_Note: this is not to be confused with the NMS "EnumItemSlot", however it is derived from the same idea._  
-  
-In our main plugin, we want to instantiate the enchantment by assigning it to a CustomEnch variable:
+#### `getEnchantmentRarity` will determine the [Rarity](https://zivoric.github.io/ZEnchantmentCore/io/zivoric/enchantmentcore/utils/EnchEnums.Rarity.html) of the enchantment in enchantment algorithms. The rarity can be from **common** to **very rare**, or can be set to **unfindable**.
 ```java
-public final CustomEnch TEST_ENCH = new TestEnch(holder); // holder is the EnchantmentHolder we created earlier
+@Override
+public Rarity getEnchantmentRarity() {
+    return Rarity.VERY_RARE;
+}
 ```
+#### `getMaxLevel` will determine the maximum level of the enchantment. If the maximum level is set to 1, the level will not display in the item descriptions, similar to enchantments like Mending.
+```java
+@Override
+public int getMaxLevel() {
+    return 4;
+}
+```
+#### `getItemTarget` will determine what types of items the enchantment can be applied to. See [EnchantmentTarget on Spigot](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/enchantments/EnchantmentTarget.html) for options.
+```java
+@Override
+public EnchantmentTarget getItemTarget() {
+    return EnchantmentTarget.BOW;
+}
+```
+## Optional Methods
+#### `isCursed` will determine if the item is cursed. The only effect of this is that it will display as red in the item description. It defaults to `false`.
+```java
+@Override
+public boolean isCursed() {
+    return true;
+}
+```
+#### `isTreasure` will determine if the item is a treasure enchantment. Treasure enchantments, by default, only appear in loot chests and do not show up in enchantment tables. It defaults to `false`.
+```java
+@Override
+public boolean isTreasure() {
+    return true;
+}
+```
+There are more methods that can be overridden, which can be seen [on the javadoc](https://zivoric.github.io/ZEnchantmentCore/io/zivoric/enchantmentcore/CustomEnch.html).
 ## Adding the Listeners
-To save a lot of time and effort writing conditions for each event, the CustomEnch class provides methods that can be overridden to add functions to the enchantment. The list of listeners can be found [here](https://github.com/zivoric/ZEnchantmentCore/wiki/List-of-listener-methods). 
-   
-These listeners will only be called for your enchantment if the entity pertaining to the event is a player and has the enchantment in the appropriate slot. This means that you can safely cast the event's entity to a player, if it isn't already a player, as long as you are getting the right entity. You can program whatever function you want your enchantment to have within these event methods, and they will automatically run.
-   
-A discrepancy around which entity is the player can happen with events such as EntityDamageByEntityEvent, where there are multiple entities involved. In this case, the take damage event would use `event.getEntity()` while the deal damage event would use `event.getDamager()` for the player. 
-## Finishing Up the Main Plugin
-This is the final step in the process. All we have to do is actually register the enchantments on enable (in the `onEnable()` method) that we have stored in the holder, and we can do this by calling the following on the holder:  
+Adding event listeners for the enchantments requires implementing event handler interfaces provided by the API, a list of which can be found [here](https://zivoric.github.io/ZEnchantmentCore/io/zivoric/enchantmentcore/enchant/package-summary.html).  
+
+Let's say, for example, that we wanted our enchantment to do something when someone shoots a bow using this enchantment. To do this, we would first implement the `ShootBowHandler`, like this:
 ```java
-holder.registerPendingEnchants();
-```  
-Now, your enchantment addon should be ready, as long as your plugin.yml is set up properly.[*](#extra-notes)
+public class TestEnch extends CustomEnch implements ShootBowHandler
+```
+Now, we would implement the `onShootBow` method provided by the handler:
+```java
+@Override
+public onShootBow​(LivingEntity entity, List<Integer> levels, List<ItemStack> items, EntityShootBowEvent event) {
+    // do something
+}
+```
+This process can be repeated for multiple different handler interfaces to add different functionalities to your enchantment.
+## Finishing Up the Main Plugin
+All that is left to do in the plugin itself is actually register the enchantments. First, we must instantiate our enchantment in the main plugin class:
+```java
+public final CustomEnch TEST_ENCH = new TestEnch(holder);
+```
+Then, in the `onEnable` method of our plugin, we must register the enchantments by executing the method `registerPendingEnchants` on the holder:
+```java
+@Override
+public void onEnable() {
+    holder.registerPendingEnchants();
+    // whatever else
+}
+```
+Now, your enchantment addon should be ready, as long as your plugin.yml is set up properly [(see extra notes)](#extra-notes).
 ## Extra Notes
-*It is a good idea to add ZEnchantmentCore as a dependency of your addon in your plugin.yml, so the addon does not try to load if ZEnchantmentCore is not present:
+*It may be necessary to add ZEnchantmentCore as a dependency of your addon in your plugin.yml, so the addon does not try to load before ZEnchantmentCore, or if ZEnchantmentCore is not present:
 ```yaml
 depend: [ZEnchantmentCore]
 ```
-This is also because ZEnchantmentCore must load before any addon plugins, and if the addon plugin tries to load before the core, it will just throw an error, and the addon will not be able to run.
