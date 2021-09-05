@@ -22,28 +22,28 @@ In the game, for this enchantment, the enchantment's internal key will be the ke
 
 Next, all of the abstract methods should be implemented.  
 ## Methods to Implement
-#### `getDisplayName` will determine the name that shows up in the description of items.
+**`getDisplayName` will determine the name that shows up in the description of items.**
 ```java
 @Override
 public String getDisplayName() {
     return "Test";
 }
 ```
-#### `getEnchantmentRarity` will determine the [Rarity](https://zivoric.github.io/ZEnchantmentCore/io/zivoric/enchantmentcore/utils/EnchEnums.Rarity.html) of the enchantment in enchantment algorithms. The rarity can be from **common** to **very rare**, or can be set to **unfindable**.
+**`getEnchantmentRarity` will determine the [Rarity](https://zivoric.github.io/ZEnchantmentCore/io/zivoric/enchantmentcore/utils/EnchEnums.Rarity.html) of the enchantment in enchantment algorithms. The rarity can be from `COMMON` to `VERY_RARE`, or can be set to `UNFINDABLE`.**
 ```java
 @Override
 public Rarity getEnchantmentRarity() {
     return Rarity.VERY_RARE;
 }
 ```
-#### `getMaxLevel` will determine the maximum level of the enchantment. If the maximum level is set to 1, the level will not display in the item descriptions, similar to enchantments like Mending.
+**`getMaxLevel` will determine the maximum level of the enchantment. If the maximum level is set to 1, the level will not display in the item descriptions, similar to enchantments like Mending.**
 ```java
 @Override
 public int getMaxLevel() {
     return 4;
 }
 ```
-#### `getItemTarget` will determine what types of items the enchantment can be applied to. See [EnchantmentTarget on Spigot](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/enchantments/EnchantmentTarget.html) for options.
+**`getItemTarget` will determine what types of items the enchantment can be applied to. See [EnchantmentTarget on Spigot](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/enchantments/EnchantmentTarget.html) for options.**
 ```java
 @Override
 public EnchantmentTarget getItemTarget() {
@@ -51,14 +51,14 @@ public EnchantmentTarget getItemTarget() {
 }
 ```
 ## Optional Methods
-#### `isCursed` will determine if the item is cursed. The only effect of this is that it will display as red in the item description. It defaults to `false`.
+**`isCursed` will determine if the item is cursed. The only effect of this is that it will display as red in the item description. It defaults to `false`.**
 ```java
 @Override
 public boolean isCursed() {
     return true;
 }
 ```
-#### `isTreasure` will determine if the item is a treasure enchantment. Treasure enchantments, by default, only appear in loot chests and do not show up in enchantment tables. It defaults to `false`.
+**`isTreasure` will determine if the item is a treasure enchantment. Treasure enchantments, by default, only appear in loot chests and do not show up in enchantment tables. It defaults to `false`.**
 ```java
 @Override
 public boolean isTreasure() {
