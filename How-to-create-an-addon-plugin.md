@@ -3,19 +3,16 @@ Creating an addon for ZEnchantmentCore is fairly simple, as long as you understa
 ### Components
 There are two main components of the addon: the base plugin, which would extend the Bukkit JavaPlugin class, and your enchantment classes. Your enchantment classes each represent one custom enchantment, and they extend the ZEnchantmentCore CustomEnch class.
 ## Creating the Enchantments
-After you have created a plugin base file (that extends JavaPlugin - `public class MyAddon extends JavaPlugin`), you should first create an EnchantmentHolder in the class, passing your plugin to the constructor:  
-```java
-private final EnchantmentHolder holder = new EnchantmentHolder(this);
-```
-The EnchantmentHolder's purpose is to hold the enchantments you want to create until the plugin is ready. This holder will be used to register our enchantments.  
-Now we can actually create the enchantments, which should be done, first, by creating new class for our enchantment, and extending the CustomEnch class: 
+When we create the main plugin class, it should extend `JavaPlugin` and implement the `EnchantmentPlugin` interface (should look like `public class MyAddon extends JavaPlugin implements EnchantmentPlugin`). We must implement this interface in order for it to be recognized. We will come back to the required `getEnchants` method that this interface provides later.
+
+Once we have created the plugin class, we can actually create the enchantments, which should be done, first, by creating new class for our enchantment, and extending the CustomEnch class: 
 ```java
 public class TestEnch extends CustomEnch
 ```  
-This class's constructor should pass the internal name of the enchantment to the superclass constructor, like this:
+This class's constructor should pass the internal name of the enchantment to the superclass constructor, like this for example:
 ```java
-public TestEnch(EnchantmentHolder holder) {
-    super(holder, "test_ench");
+public TestEnch(Plugin plugin) {
+    super(plugin, "test_ench");
 }
 ```
 In the game, for this enchantment, the enchantment's internal key will be the key `test_ench` registered in the plugin's namespace.  
@@ -82,16 +79,15 @@ public onShootBow​(LivingEntity entity, List<Integer> levels, List<ItemStack> 
 ```
 This process can be repeated for multiple different handler interfaces to add different functionalities to your enchantment.
 ## Finishing Up the Main Plugin
-All that is left to do in the plugin itself is actually register the enchantments. First, we must instantiate our enchantment in the main plugin class:
+All that is left to do in the plugin itself is actually register the enchantments. We do this by returning instances of all enchantments in the `getEnchants` method of our `EnchantmentPlugin`. One way to do this is to first initialize a list of our enchantments in the plugin class:
 ```java
-public final CustomEnch TEST_ENCH = new TestEnch(holder);
+private List<CustomEnch> enchants = List.of(new TestEnch(this));
 ```
-Then, in the `onEnable` method of our plugin, we must register the enchantments by executing the method `registerPendingEnchants` on the holder:
+Then, we return this variable in the `getEnchants` method:
 ```java
 @Override
-public void onEnable() {
-    holder.registerPendingEnchants();
-    // whatever else
+public List<CustomEnch> getEnchants() {
+    return enchants;
 }
 ```
 Now, your enchantment addon should be ready, as long as your plugin.yml is set up properly [(see extra notes)](#extra-notes).
